@@ -23,6 +23,17 @@ for (let select of dropdowns) {
       newOption.selected = "selected";
     }
   }
+  select.addEventListener("change", (evt) => {
+    updateFlag(evt.target);
+  });
 }
 
-   
+   const updateFlag = (element) => {
+  let currCode = element.value;
+  let countryCode = countryList[currCode];
+  let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+  let img = element.parentElement.querySelector("img");
+  img.src = newSrc;
+};
+
+  
